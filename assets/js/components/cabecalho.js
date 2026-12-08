@@ -70,7 +70,7 @@
     <footer class="rodape">
       <div class="cena revelar" aria-hidden="true">
         ${I.arvore("c-arvore sobe")}${I.arvore("c-arvore2 sobe")}${I.presente("c-presente sobe")}
-        ${I.rena("c-rena sobe")}${I.noel("c-noel sobe")}
+        ${I.renaLado("c-rena sobe")}${I.noel("c-noel sobe")}
       </div>
       <div class="conteiner">
         <div class="rodape-grade">

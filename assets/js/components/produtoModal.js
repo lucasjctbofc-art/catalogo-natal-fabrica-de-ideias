@@ -53,7 +53,13 @@
     ctx = { p, escolhas, qtd: linha ? linha.qtd : 1, linhaId: linha ? linha.id : null };
 
     ultimoFoco = document.activeElement;
-    U.$(".modal-caixa", raiz).innerHTML = conteudo();
+    const caixa = U.$(".modal-caixa", raiz);
+    caixa.innerHTML = conteudo();
+    // A moldura da galeria segue o formato da foto de capa: a foto aparece inteira, sem faixas nem cortes
+    const capa = p.imagens[0] || { w: 3, h: 4 };
+    caixa.style.setProperty("--prop", (capa.w / capa.h).toFixed(4));
+    caixa.style.setProperty("--mini", p.imagens.length > 1 ? "97px" : "0px");
+    caixa.scrollTop = 0;
     ativarGaleria();
     atualizarRodape();
     raiz.classList.add("aberto");

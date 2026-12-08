@@ -86,6 +86,7 @@
           <div class="bento">${destaques.map((p, i) => Card.html(p, { indice: i, eager: i === 0 })).join("")}</div>
         </div>
       </section>
+      ${Festa.ceu()}
       ${prateleira("t-cafe", "Café da manhã e da tarde", "cafe-da-manha", true)}
       ${prateleira("t-amor", "Para quem você ama", "romanticos", false)}
       <section class="secao faixa-tingida" id="vitrine" aria-labelledby="t-todos">
@@ -98,6 +99,7 @@
     Vitrine.montar(U.$("[data-vitrine]", main), D().produtos);
     ativarTrilhos(main);
     App.observarRevelar(main);
+    Festa.montar(main);
     return limpar;
   }
 
@@ -138,6 +140,7 @@
     if (atual) atual.scrollIntoView({ block: "nearest", inline: "center" });
     window.scrollTo(0, 0);
     App.observarRevelar(main);
+    Festa.montar(main);
   }
 
   function ativarTrilhos(raiz) {

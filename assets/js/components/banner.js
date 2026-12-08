@@ -20,8 +20,8 @@
                 ${(s.fotos || []).slice(0, 2).map((f, k) => `<div class="polaroid p${k + 1}"><img src="${U.esc(f)}" alt="" width="720" height="960" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`).join("")}
               </div>
             </div>`).join("")}
-          <div class="deco deco-rena" aria-hidden="true">${I.rena()}</div>
-          <div class="deco deco-presente" aria-hidden="true">${I.presente("", I.cores.pinho)}</div>
+          <div class="neve-cai" aria-hidden="true"></div>
+          <div class="deco deco-comboio" aria-hidden="true">${I.comboio()}</div>
           <div class="deco deco-estrela e1" aria-hidden="true">${I.brilho()}</div>
           <div class="deco deco-estrela e2" aria-hidden="true">${I.brilho()}</div>
           <div class="deco deco-estrela e3" aria-hidden="true">${I.brilho()}</div>
@@ -44,8 +44,23 @@
     let timer = null;
     let pausado = false;
 
+    // A cada troca de destaque, a rena dá uma caminhada curta puxando o trenó
+    const comboio = U.$(".deco-comboio", raiz);
+    function caminhar(voltando) {
+      if (!comboio || U.movimentoReduzido()) return;
+      comboio.classList.remove("andando", "voltando");
+      void comboio.offsetWidth;
+      comboio.classList.add("andando");
+      if (voltando) comboio.classList.add("voltando");
+    }
+    comboio && comboio.addEventListener("animationend", (e) => {
+      if (e.animationName === "caminhada") comboio.classList.remove("andando", "voltando");
+    });
+
     function ir(n) {
+      const anterior = atual;
       atual = (n + slides.length) % slides.length;
+      if (anterior !== atual) caminhar(n < anterior && !(anterior === slides.length - 1 && atual === 0));
       slides.forEach((s, i) => {
         const on = i === atual;
         s.classList.toggle("ativo", on);

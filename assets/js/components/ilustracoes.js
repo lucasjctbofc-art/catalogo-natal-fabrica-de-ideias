@@ -26,8 +26,129 @@
       label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"'
     }>${body}</svg>`;
 
+  /*
+   * PERSONAGENS DO BANNER (rena de perfil + trenó com Papai Noel)
+   * Estilo: ilustração chapada, formas arredondadas, sombra em dois tons da própria paleta.
+   * As pernas são grupos separados para animar a caminhada.
+   */
+  const T = {
+    pelo: "#b07a4f",        // pelo da rena
+    peloSombra: "#8f5f3c",  // lado de trás / sombra
+    peloLonge: "#7d5136",   // pernas do lado de lá
+    chifre: "#d9b27c",
+    chifreSombra: "#b98d57",
+    casco: "#3b2a22",
+    barbaSombra: "#ece5da",
+  };
+
+  const perna = (x, fase, longe) => `
+    <g class="perna ${fase}" style="transform-origin:${x + 5}px 98px">
+      <path d="M${x} 94 H${x + 10} L${x + 8.6} 131 Q${x + 5} 133 ${x + 1.4} 131 Z" fill="${longe ? T.peloLonge : T.pelo}"/>
+      <path d="M${x + 0.4} 128 H${x + 9.6} Q${x + 11} 138 ${x + 9} 138 H${x + 1} Q${x - 1} 138 ${x + 0.4} 128 Z" fill="${T.casco}"/>
+      ${longe ? "" : `<path d="M${x + 2} 100 V118" stroke="${T.peloSombra}" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>`}
+    </g>`;
+
+  const renaPerfil = `
+    <g class="rena-lado">
+      ${perna(186, "pb", true)}${perna(246, "pa", true)}
+      <g class="rena-tronco">
+        <path d="M183 83 C175 75 169 79 171 87 C175 88 179 87 183 85 Z" fill="${C.neve}"/>
+        <path d="M180 90 C180 74 196 67 217 67 C240 67 262 72 264 90 C266 107 248 114 222 114 C198 114 180 107 180 90 Z" fill="${T.pelo}"/>
+        <path d="M185 82 C193 71 214 67 236 69 C250 71 260 76 262 85 C245 78 220 76 196 83 C192 84 188 84 185 82 Z" fill="${T.peloSombra}" opacity=".55"/>
+        <path d="M196 106 C211 113 236 113 251 104 C240 99 211 99 196 106 Z" fill="${C.creme}"/>
+        <path d="M199 70 C205 89 205 99 199 114" stroke="${C.berry}" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <circle cx="202.5" cy="86" r="4.6" fill="${C.ouro}"/><circle cx="201.3" cy="84.8" r="1.3" fill="${C.neve}" opacity=".8"/>
+        <path d="M200.5 89.5 h4" stroke="${T.casco}" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+        <path d="M243 86 C245 67 253 55 264 46 L283 56 C273 66 268 80 266 97 Z" fill="${T.pelo}"/>
+        <path d="M255 82 C261 90 268 93 269 101 C262 101 256 97 253 90 Z" fill="${C.creme}"/>
+        <path d="M245 70 C256 79 269 77 277 66 L280 75 C271 88 256 89 243 80 Z" fill="${C.berry}"/>
+        <path d="M252 77 l1.5 6 M260 79 l.6 6 M268 77 l-.4 6" stroke="${C.ouroClaro}" stroke-width="2" stroke-linecap="round"/>
+        <path d="M250 79 C246 88 241 94 236 101 L246 104 C251 97 255 90 258 83 Z" fill="${C.berryEscuro}"/>
+        <path d="M237 101 l-1 4 M241 102 l-.5 4 M245 103 l0 4" stroke="${C.berryEscuro}" stroke-width="1.8" stroke-linecap="round"/>
+        <g class="rena-cabeca" style="transform-origin:266px 54px">
+          <g stroke-linecap="round" fill="none">
+            <g stroke="${T.chifreSombra}" stroke-width="5">
+              <path d="M263 33 C261 22 257 14 250 8"/><path d="M259 22 C253 21 249 17 247 12"/>
+            </g>
+            <g stroke="${T.chifre}" stroke-width="5">
+              <path d="M274 31 C277 20 283 12 292 8"/><path d="M279 21 C286 21 290 17 293 12"/><path d="M286 14 C289 11 292 9 296 9"/>
+            </g>
+          </g>
+          <ellipse cx="259" cy="37" rx="11" ry="5" transform="rotate(-28 259 37)" fill="${T.pelo}"/>
+          <ellipse cx="259.5" cy="37" rx="6.5" ry="2.3" transform="rotate(-28 259.5 37)" fill="${C.rosado}" opacity=".75"/>
+          <path d="M258 46 C258 35 266 29 276 29 C288 29 294 37 293 46 C292 55 284 60 274 60 C264 60 258 55 258 46 Z" fill="${T.pelo}"/>
+          <path d="M262 38 C266 32 274 30 281 31 C276 34 270 36 262 38 Z" fill="${T.peloSombra}" opacity=".45"/>
+          <path d="M279 46 C283 41 295 41 300 47 C304 53 299 60 289 60 C282 60 277 55 279 46 Z" fill="${C.creme}"/>
+          <ellipse cx="279.5" cy="41" rx="3.3" ry="3.8" fill="${C.tinta}"/>
+          <circle cx="280.7" cy="39.6" r="1.2" fill="${C.neve}"/>
+          <path d="M282.5 37.6 L285.6 35.4 M281 37 L283 34.4" stroke="${C.tinta}" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="281" cy="51" r="3.6" fill="${C.rosado}" opacity=".55"/>
+          <circle class="rena-brilho" cx="302" cy="48" r="10.5" fill="${C.berry}" opacity=".16"/>
+          <circle class="rena-nariz" cx="302" cy="48" r="6.2" fill="${C.berry}"/>
+          <circle cx="300.2" cy="46.2" r="1.8" fill="${C.neve}" opacity=".85"/>
+          <path d="M288 56.5 Q292.5 59.5 297 56.5" stroke="${C.tinta}" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+      ${perna(200, "pa", false)}${perna(260, "pb", false)}
+    </g>`;
+
+  /* Trenó com Papai Noel e os presentes, puxado pela rena */
+  const treno = `
+    <g class="treno">
+      <path d="M12 128 H128 C144 128 151 116 146 105" stroke="${C.ouro}" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <path d="M38 113 V128 M112 113 V128" stroke="${C.ouro}" stroke-width="4" stroke-linecap="round"/>
+      <g class="treno-presente"><g transform="translate(-2 -12)">
+        <rect x="16" y="30" width="36" height="34" rx="4" fill="${C.pinho}"/>
+        <rect x="16" y="30" width="36" height="8" rx="3" fill="${C.pinhoEscuro}" opacity=".45"/>
+        <rect x="31" y="30" width="6" height="34" fill="${C.ouro}"/>
+        <path d="M34 30 C25 19 15 22 19 29 C21 33 29 32 34 30 Z M34 30 C43 19 53 22 49 29 C47 33 39 32 34 30 Z" fill="${C.ouro}"/>
+        <circle cx="34" cy="30" r="3.2" fill="${C.ouroClaro}"/>
+        <rect x="42" y="46" width="20" height="18" rx="3" fill="${C.neve}"/>
+        <rect x="50" y="46" width="4" height="18" fill="${C.berry}"/>
+        <rect x="42" y="53" width="20" height="4" fill="${C.berry}"/>
+      </g></g>
+      <g class="treno-noel">
+        <path d="M68 66 C67 52 64 46 70 44" stroke="${C.berryEscuro}" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M62 66 C62 47 72 38 88 38 C104 38 114 47 114 66 Z" fill="${C.berry}"/>
+        <path d="M101 40 C110 45 114 54 114 66 L105 66 C106 56 104 47 101 40 Z" fill="${C.berryEscuro}" opacity=".45"/>
+        <rect x="84.5" y="44" width="7" height="22" rx="3.5" fill="${C.neve}"/>
+        <path d="M104 50 C114 52 122 56 127 61" stroke="${C.berry}" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <circle cx="125.5" cy="60" r="5.5" fill="${C.neve}"/>
+        <circle cx="131" cy="63" r="5.2" fill="${C.pinho}"/>
+        <circle cx="75.5" cy="27" r="3.4" fill="${C.pele}"/>
+        <circle cx="88" cy="26" r="13" fill="${C.pele}"/>
+        <path d="M74 27 C72 41 78 51 88 53 C98 51 104 41 102 27 C99 34 94 37 88 37 C82 37 77 34 74 27 Z" fill="${C.neve}"/>
+        <path d="M78 45 C82 50 85 51 88 51 C91 51 94 50 98 45 C95 49 92 50 88 50 C84 50 81 49 78 45 Z" fill="${T.barbaSombra}"/>
+        <path d="M88 33 C84 29 78 30 76.5 34.5 C81 33.4 84.5 35.6 88 34.4 C91.5 35.6 95 33.4 99.5 34.5 C98 30 92 29 88 33 Z" fill="${T.barbaSombra}"/>
+        <circle cx="88" cy="30.5" r="3.1" fill="#e58f86"/>
+        <circle cx="80.5" cy="30" r="3" fill="${C.rosado}" opacity=".6"/><circle cx="95.5" cy="30" r="3" fill="${C.rosado}" opacity=".6"/>
+        <path d="M81.5 24.5 Q83.5 22.5 85.5 24.5 M90.5 24.5 Q92.5 22.5 94.5 24.5" stroke="${C.tinta}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M80.5 20.5 Q83.5 19 86 20.5 M90 20.5 Q92.5 19 95.5 20.5" stroke="${C.neve}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M74 19 C76 7 90 1 102 6 C109 9 113 17 111 26 C108 22 104 19 97 17 Z" fill="${C.berry}"/>
+        <path d="M102 6 C109 9 113 17 111 26 C109 21 106 17 102 14 Z" fill="${C.berryEscuro}" opacity=".45"/>
+        <rect x="71.5" y="14.5" width="33" height="8" rx="4" fill="${C.neve}"/>
+        <circle cx="111" cy="27" r="5" fill="${C.neve}"/>
+      </g>
+      <path d="M10 72 C10 64 15 60 23 60 H118 C131 60 139 68 139 80 V102 C139 109 134 114 127 114 H22 C15 114 10 109 10 102 Z" fill="${C.berry}"/>
+      <rect x="20" y="70" width="108" height="28" rx="9" fill="${C.berryEscuro}" opacity=".32"/>
+      <path d="M32 85 q8 -9 16 0 t16 0 t16 0" stroke="${C.ouroClaro}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+      <rect x="10" y="102" width="129" height="4" fill="${C.ouro}"/>
+      <path d="M139 80 C151 76 153 62 145 56 C139 52 133 58 137 63" stroke="${C.berryEscuro}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>
+    <path class="redea" d="M131 63 Q167 86 201 81" stroke="${C.ouro}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+
   const Ilustracoes = {
     cores: C,
+
+    /* Cena do banner: rena puxando o trenó com Noel e o presente */
+    comboio(cls = "") {
+      return svg("0 0 310 150", treno + renaPerfil, cls);
+    },
+
+    /* Só a rena de perfil */
+    renaLado(cls = "") {
+      return svg("166 0 142 150", renaPerfil, cls);
+    },
 
     rena(cls = "") {
       return svg(
@@ -67,16 +188,20 @@
       return svg(
         "0 0 160 170",
         `
-        <path d="M34 70 C40 30 70 12 104 18 C124 22 136 40 138 58 L146 74 C140 78 132 76 128 70 L124 66 C112 60 64 60 34 70 Z" fill="${C.berry}"/>
-        <path d="M104 18 C124 22 136 40 138 58" stroke="${C.berryEscuro}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".5"/>
-        <circle cx="146" cy="78" r="11" fill="${C.neve}"/>
+        <path d="M36 70 C40 32 70 12 104 17 C126 21 139 40 140 60 L147 76 C141 80 133 78 129 72 L124 67 C110 61 66 61 36 70 Z" fill="${C.berry}"/>
+        <path d="M104 17 C126 21 139 40 140 60 L147 76 C143 78 139 77 136 74 C133 52 122 33 104 17 Z" fill="${C.berryEscuro}" opacity=".45"/>
+        <circle cx="147" cy="80" r="11" fill="${C.neve}"/>
+        <circle cx="39" cy="100" r="8" fill="${C.pele}"/><circle cx="121" cy="100" r="8" fill="${C.pele}"/>
         <ellipse cx="80" cy="96" rx="40" ry="38" fill="${C.pele}"/>
-        <path d="M30 70 Q80 52 130 70 Q132 84 126 88 Q80 72 34 88 Q28 82 30 70 Z" fill="${C.neve}"/>
-        <path d="M40 104 C34 132 52 160 80 162 C108 160 126 132 120 104 C110 116 100 120 80 120 C60 120 50 116 40 104 Z" fill="${C.neve}"/>
-        <path d="M80 112 C72 106 58 108 54 116 C64 114 72 118 80 116 C88 118 96 114 106 116 C102 108 88 106 80 112 Z" fill="#f1ece3"/>
-        <circle cx="80" cy="106" r="7" fill="${C.rosado}"/>
-        <path d="M62 94 Q67 89 72 94 M88 94 Q93 89 98 94" stroke="${C.tinta}" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <circle cx="56" cy="104" r="6" fill="${C.rosado}" opacity=".55"/><circle cx="104" cy="104" r="6" fill="${C.rosado}" opacity=".55"/>
+        <path d="M40 106 C34 134 52 162 80 164 C108 162 126 134 120 106 C111 118 98 122 80 122 C62 122 49 118 40 106 Z" fill="${C.neve}"/>
+        <path d="M54 146 C62 155 71 158 80 158 C89 158 98 155 106 146 C99 154 90 156 80 156 C70 156 61 154 54 146 Z" fill="#ece5da"/>
+        <path d="M80 113 C71 105 56 107 52 117 C63 114 72 119 80 116 C88 119 97 114 108 117 C104 107 89 105 80 113 Z" fill="#ece5da"/>
+        <circle cx="80" cy="106" r="7.5" fill="#e58f86"/><circle cx="77.5" cy="103.5" r="2" fill="${C.neve}" opacity=".7"/>
+        <path d="M61 93 Q67 87.5 73 93 M87 93 Q93 87.5 99 93" stroke="${C.tinta}" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M59 87.5 Q66 84.5 73 87 M87 87 Q94 84.5 101 87.5" stroke="${C.neve}" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+        <circle cx="55" cy="104" r="6.5" fill="${C.rosado}" opacity=".55"/><circle cx="105" cy="104" r="6.5" fill="${C.rosado}" opacity=".55"/>
+        <rect x="28" y="62" width="104" height="22" rx="11" fill="${C.neve}"/>
+        <path d="M34 78 Q80 70 126 78" stroke="#ece5da" stroke-width="4" fill="none" stroke-linecap="round"/>
         `,
         cls
       );

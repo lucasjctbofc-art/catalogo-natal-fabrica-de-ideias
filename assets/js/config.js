@@ -18,8 +18,8 @@ window.CATALOGO.config = {
   },
 
   // Número do WhatsApp que recebe os pedidos: DDI + DDD + número, só dígitos.
-  // PLACEHOLDER: troque pelo número correto antes de publicar.
-  whatsapp: "5500000000000",
+  // (62) 98148-0500
+  whatsapp: "5562981480500",
 
   // Valor fixo da entrega (em reais). Retirada não cobra frete.
   frete: 15.0,

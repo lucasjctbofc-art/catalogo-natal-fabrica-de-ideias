@@ -64,7 +64,8 @@ body {
   background: var(--fundo);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  /* overflow-x: hidden aqui transformaria o body em área de rolagem e quebraria os elementos fixos (position: sticky);
+     o corte lateral já é feito com "clip" em html, body */
 }
 img { max-width: 100%; height: auto; display: block; }
 button, input, textarea, select { font: inherit; color: inherit; }
@@ -114,6 +115,8 @@ p { margin: 0; }
 .link-seta:hover .ico { transform: translateX(3px); }
 
 /* ---------- Cabeçalho ---------- */
+/* o cabeçalho fica dentro de #topo: é o #topo que acompanha a rolagem */
+#topo { position: sticky; top: 0; z-index: 30; }
 .cabecalho {
   position: sticky; top: 0; z-index: 30;
   background: rgba(248, 250, 248, 0.9);
@@ -401,8 +404,10 @@ p { margin: 0; }
 .selo-atacado { background: var(--ouro-100); color: #6d5317; }
 .card-nome { font-family: var(--fonte); font-size: 15.5px; font-weight: 700; line-height: 1.3; letter-spacing: -0.005em;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.card-nome button { all: unset; cursor: pointer; }
-.card-nome button:focus-visible { outline: 3px solid var(--ouro-500); outline-offset: 2px; border-radius: 4px; }
+.card-nome a { color: inherit; text-decoration: none; }
+.card-nome a:hover { color: var(--pinho-800); text-decoration: underline; text-underline-offset: 3px; }
+.card-nome a:focus-visible { outline: 3px solid var(--ouro-500); outline-offset: 2px; border-radius: 4px; }
+.card:hover .btn-secundario { border-color: var(--pinho-800); background: var(--pinho-50); }
 .card-resumo { font-size: 13.5px; color: var(--suave); line-height: 1.45;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .card-preco { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin-top: auto; padding-top: 4px; }
@@ -754,13 +759,102 @@ input[type="date"].campo::-webkit-calendar-picker-indicator { margin-left: auto;
 .revelar.visivel .c-noel { transition-delay: 0.15s; }
 .revelar.visivel .c-rena { transition-delay: 0.3s; }
 .rodape-grade { position: relative; display: grid; gap: 28px; grid-template-columns: 1fr; }
-@media (min-width: 768px) { .rodape-grade { grid-template-columns: 1.4fr 1fr 1fr; } }
+@media (min-width: 640px) { .rodape-grade { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .rodape-grade { grid-template-columns: 1.4fr 1fr 1fr 1.1fr; } }
+.rodape-contato li { display: flex; gap: 8px; align-items: flex-start; }
+.rodape-contato .ico { width: 18px; height: 18px; margin-top: 3px; color: var(--ouro-300); }
 .rodape h2 { color: #fff; font-size: 26px; }
 .rodape h3 { color: var(--ouro-300); font-family: var(--fonte); font-size: 14px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 10px; }
 .rodape ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .rodape a { color: rgba(255,255,255,.82); text-decoration: none; }
 .rodape a:hover { color: #fff; text-decoration: underline; }
 .rodape-fim { position: relative; margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.14); font-size: 13px; color: rgba(255,255,255,.6); }
+
+/* ---------- Página do produto ---------- */
+.trilha { padding: 16px 0 14px; font-size: 13.5px; color: var(--apagado); }
+.trilha ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; }
+.trilha li { flex: none; white-space: nowrap; }
+.trilha li + li::before { content: "›"; margin-right: 8px; color: var(--apagado); }
+.trilha li[aria-current] { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--suave); }
+.trilha a { color: var(--pinho-800); font-weight: 700; text-decoration: none; }
+.trilha a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.produto-pagina { --prop: 0.75; --mini: 0px; position: relative; display: flex; flex-direction: column; }
+@media (max-width: 899px) {
+  /* celular e tablet: foto de ponta a ponta, informações embaixo, botão de compra fixo no rodapé */
+  .produto-pagina { margin-inline: -20px; }
+  .produto-pagina .galeria { max-width: 640px; width: 100%; margin: 0 auto; }
+  .produto-pagina .modal-rodape { box-shadow: 0 -10px 24px -18px rgba(18, 51, 40, 0.5); }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .produto-pagina { margin-inline: 0; }
+  .produto-pagina .galeria { border-radius: 24px; overflow: hidden; }
+  .produto-pagina .modal-rolagem { padding-inline: 4px; }
+}
+@media (min-width: 768px) and (max-width: 899px) { .produto-pagina { margin-inline: 0; } }
+@media (min-width: 900px) {
+  .produto-pagina {
+    display: grid; align-items: start; gap: 0 40px;
+    /* a foto inteira cabe na altura da tela, sem faixas */
+    grid-template-columns: min(calc((100dvh - var(--cabecalho) - 64px - var(--mini)) * var(--prop)), 54%) minmax(0, 1fr);
+  }
+  .produto-pagina .galeria { position: sticky; top: calc(var(--cabecalho) + 16px); height: auto; border-radius: 24px; overflow: hidden; }
+  .produto-pagina .galeria-trilho { aspect-ratio: var(--prop); flex: none; }
+  .produto-pagina .modal-info { height: auto; }
+  .produto-pagina .modal-rolagem { overflow: visible; padding: 4px 0 24px; }
+  .produto-pagina .modal-rodape { position: sticky; bottom: 0; z-index: 4; padding: 14px 0 calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); background: var(--fundo); }
+}
+.modal-rolagem h1 { font-size: clamp(26px, 5.4vw, 38px); }
+.produto-pagina .selos { margin-bottom: 10px; }
+.produto-pagina .modal-precos .preco { font-size: 30px; }
+.garantias { list-style: none; margin: 18px 0 0; padding: 14px 16px; display: grid; gap: 10px; border-radius: 16px; background: var(--pinho-50); border: 1px solid var(--pinho-100); font-size: 14px; line-height: 1.4; color: var(--pinho-900); }
+.garantias li { display: flex; gap: 10px; align-items: flex-start; }
+.garantias .ico { width: 20px; height: 20px; color: var(--pinho-600); margin-top: 0; }
+.produto-compartilhar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--linha); font-size: 14px; color: var(--suave); }
+.produto-compartilhar .btn-texto { font-size: 14px; }
+#pagina-produto .prateleira { margin-top: 24px; }
+/* na página do produto a barra fixa é a do botão de compra */
+body.em-produto .barra-carrinho { display: none; }
+
+/* ---------- Vantagens (abaixo do banner) ---------- */
+.vantagens { padding: 18px 0 0; }
+.vantagens-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 960px) { .vantagens-lista { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+.vantagens-lista li { display: flex; gap: 10px; align-items: center; min-width: 0; padding: 12px 14px; background: var(--superficie); border: 1px solid var(--linha); border-radius: 16px; }
+.vantagens-lista .ico { width: 26px; height: 26px; color: var(--pinho-600); }
+.vantagens-lista span { min-width: 0; }
+.vantagens-lista strong { display: block; font-size: 14px; line-height: 1.25; color: var(--tinta); }
+.vantagens-lista small { display: block; font-size: 12.5px; line-height: 1.3; color: var(--apagado); margin-top: 2px; }
+@media (max-width: 399px) { .vantagens-lista li { padding: 10px; gap: 8px; } .vantagens-lista .ico { width: 22px; height: 22px; } }
+
+/* ---------- Como comprar ---------- */
+.passos-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .passos-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+.passos-lista li { position: relative; padding: 22px 20px 20px; background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-card); }
+.passo-num { position: absolute; top: 14px; right: 18px; font-family: var(--fonte-titulo); font-weight: 800; font-size: 44px; line-height: 1; color: var(--pinho-100); }
+.passo-ico { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--pinho-800); color: #fff; margin-bottom: 12px; }
+.passos-lista h3 { font-size: 19px; }
+.passos-lista p { color: var(--suave); font-size: 14.5px; margin-top: 6px; max-width: 36ch; }
+
+/* ---------- WhatsApp flutuante ---------- */
+.whats-flutuante {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 34;
+  display: inline-flex; align-items: center; gap: 8px; height: 56px; min-width: 56px; padding: 0 16px; justify-content: center;
+  border-radius: var(--r-pill); background: #1c8c4c; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px;
+  box-shadow: 0 10px 24px -10px rgba(12, 60, 32, 0.7); transition: bottom 0.45s var(--ease), transform 0.2s var(--ease), background-color 0.2s;
+}
+.whats-flutuante:hover { background: #157a40; transform: translateY(-2px); }
+.whats-flutuante .ico { width: 26px; height: 26px; }
+.whats-flutuante .rotulo-whats { display: none; }
+@media (min-width: 1024px) {
+  .whats-flutuante { right: 24px; bottom: 24px; } .whats-flutuante .rotulo-whats { display: inline; }
+  /* na página do produto, fica acima da barra de compra */
+  body.em-produto .whats-flutuante { bottom: 104px; }
+}
+@media (max-width: 1023px) {
+  .barra-carrinho.visivel ~ .whats-flutuante { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  body.em-produto .whats-flutuante { display: none; }
+}
 
 /* ---------- Enfeites que se movem com a rolagem ---------- */
 .secao { overflow-x: clip; }

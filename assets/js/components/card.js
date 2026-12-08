@@ -12,21 +12,22 @@
     html(p, { indice = 0, eager = false } = {}) {
       const capa = p.imagens[0];
       const nFotos = p.imagens.length;
+      const link = `#/produto/${p.id}`;
       return `
       <article class="card surge" style="--i:${indice % 8}">
-        <button class="card-foto" type="button" data-abrir="${p.id}" aria-label="Ver detalhes de ${U.esc(p.nome)}">
+        <a class="card-foto" href="${link}" tabindex="-1" aria-hidden="true">
           ${U.imagem(capa, p.nome, { eager, sizes: "(min-width:1080px) 25vw, (min-width:720px) 33vw, 50vw" })}
           ${nFotos > 1 ? `<span class="card-fotos-qtd">${Ilustracoes.icone("camera")}${nFotos}</span>` : ""}
-        </button>
+        </a>
         <div class="card-corpo">
           ${selos(p)}
-          <h3 class="card-nome"><button type="button" data-abrir="${p.id}">${U.esc(p.nome)}</button></h3>
+          <h3 class="card-nome"><a href="${link}">${U.esc(p.nome)}</a></h3>
           <p class="card-resumo">${U.esc(U.resumo(p))}</p>
           <div class="card-preco">
             <span class="preco">${U.preco(p.preco)}</span>
             ${p.precoOriginal ? `<span class="preco-antigo"><span class="oculto">Antes: </span>${U.preco(p.precoOriginal)}</span>` : ""}
           </div>
-          <button class="btn btn-secundario btn-bloco" type="button" data-abrir="${p.id}">${U.personalizavel(p) ? "Personalizar" : "Ver detalhes"}</button>
+          <a class="btn btn-secundario btn-bloco" href="${link}" aria-label="Comprar ${U.esc(p.nome)}">Comprar</a>
         </div>
       </article>`;
     },

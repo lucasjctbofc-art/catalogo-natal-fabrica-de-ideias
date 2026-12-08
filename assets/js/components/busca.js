@@ -30,7 +30,7 @@
     raiz.addEventListener("click", (e) => {
       if (e.target.closest("[data-fechar-busca]")) return fechar();
       const r = e.target.closest("[data-resultado]");
-      if (r) { fechar(false); ProdutoModal.abrir(r.dataset.resultado); }
+      if (r) { fechar(false); location.hash = "#/produto/" + r.dataset.resultado; }
       const s = e.target.closest("[data-sugestao]");
       if (s) { input.value = s.dataset.sugestao; render(input.value); input.focus(); }
     });

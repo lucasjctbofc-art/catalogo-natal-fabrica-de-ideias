@@ -320,6 +320,12 @@
         info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11 V16 M12 8 V8.2"/>',
         caminhao: '<path d="M3 7 H14 V16 H3 Z M14 10 H18 L21 13 V16 H14"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>',
         loja: '<path d="M4 9 L5.5 5 H18.5 L20 9 M4 9 H20 V19 H4 Z M10 19 V14 H14 V19"/>',
+        compartilhar: '<circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M8.7 10.8 L15.3 7.2 M8.7 13.2 L15.3 16.8"/>',
+        calendario: '<path d="M4.5 6.5 H19.5 V19.5 H4.5 Z M4.5 10.5 H19.5 M8.5 4 V8 M15.5 4 V8"/>',
+        presente: '<path d="M4.5 10 H19.5 V20 H4.5 Z M3.5 7 H20.5 V10 H3.5 Z M12 7 V20"/><path d="M12 7 C10 3.5 6.5 4.5 8 7 M12 7 C14 3.5 17.5 4.5 16 7"/>',
+        coracao: '<path d="M12 19.5 C5 15 3.5 11.5 4.6 8.6 C5.8 5.6 9.6 5.2 12 8.2 C14.4 5.2 18.2 5.6 19.4 8.6 C20.5 11.5 19 15 12 19.5 Z"/>',
+        pincel: '<path d="M14.5 4.5 L19.5 9.5 L11 18 L6 13 Z M6 13 C3.5 14 4 17.5 3.5 20.5 C6.5 20 10 20.5 11 18"/>',
+        whatsapp: '<path d="M4.2 19.8 L5.4 15.9 A8.2 8.2 0 1 1 8.3 18.7 Z"/><path d="M9.2 8.6 C9 10.9 11.6 14.3 14.4 14.9 L15.4 13.6 L13.8 12.6 L13.1 13.3 C12.1 12.9 11.2 12 10.8 11 L11.5 10.3 L10.5 8.6 Z"/>',
       }[nome];
       return `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p || ""}</svg>`;
     },

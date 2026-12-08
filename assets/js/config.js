@@ -9,6 +9,10 @@ window.CATALOGO.config = {
     complemento: "Goiânia",
     slogan: "Presentes personalizados",
     instagram: "", // ex.: "https://instagram.com/sua-loja" (deixe vazio para ocultar)
+    // Informações do rodapé. Deixe vazio ("") para não aparecer no site.
+    endereco: "",   // ex.: "Rua X, 123 - Setor Bueno, Goiânia" ou "Entregamos em toda Goiânia"
+    horario: "",    // ex.: "Seg a sáb, das 8h às 18h"
+    pagamento: "",  // ex.: "Pix, cartão de crédito e débito"
   },
 
   // Número do WhatsApp que recebe os pedidos: DDI + DDD + número, só dígitos.

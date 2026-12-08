@@ -62,6 +62,10 @@
     </div>`;
   }
 
+  function linkWhats() {
+    return PedidoWhatsApp.link(`Olá! Vim pelo catálogo da ${window.CATALOGO.config.loja.nome} e tenho uma dúvida.`);
+  }
+
   function rodape() {
     const cfg = window.CATALOGO.config;
     const cats = window.CATALOGO.categorias;
@@ -86,6 +90,17 @@
           <div>
             <h3>Mais presentes</h3>
             <ul>${cats.slice(metade).map((c) => `<li><a href="#/categoria/${c.id}">${U.esc(c.nome)}</a></li>`).join("")}</ul>
+          </div>
+          <div>
+            <h3>Atendimento</h3>
+            <ul class="rodape-contato">
+              <li>${I.icone("whatsapp")}<a href="${linkWhats()}" target="_blank" rel="noopener">Falar no WhatsApp</a></li>
+              ${cfg.loja.instagram ? `<li>${I.icone("camera")}<a href="${U.esc(cfg.loja.instagram)}" target="_blank" rel="noopener">Instagram</a></li>` : ""}
+              ${cfg.loja.endereco ? `<li>${I.icone("loja")}<span>${U.esc(cfg.loja.endereco)}</span></li>` : ""}
+              ${cfg.loja.horario ? `<li>${I.icone("calendario")}<span>${U.esc(cfg.loja.horario)}</span></li>` : ""}
+              ${cfg.loja.pagamento ? `<li>${I.icone("check")}<span>${U.esc(cfg.loja.pagamento)}</span></li>` : ""}
+              <li>${I.icone("caminhao")}<span>${cfg.recebimento.entrega ? `Entrega${cfg.loja.complemento ? " em " + U.esc(cfg.loja.complemento) : ""} por ${U.preco(cfg.frete)}` : ""}${cfg.recebimento.entrega && cfg.recebimento.retirada ? " ou retirada sem frete" : cfg.recebimento.retirada ? "Retirada sem frete" : ""}</span></li>
+            </ul>
           </div>
         </div>
         <p class="rodape-fim">Fotos dos produtos: catálogo da loja. Os itens podem variar conforme a disponibilidade; a loja confirma tudo pelo WhatsApp.</p>
@@ -139,7 +154,10 @@
       <div class="barra-carrinho" aria-live="polite">
         <span class="info"></span>
         <button class="btn btn-claro" type="button" data-abrir-carrinho>Ver pedido</button>
-      </div>`;
+      </div>
+      <a class="whats-flutuante" href="${linkWhats()}" target="_blank" rel="noopener" aria-label="Tirar dúvidas pelo WhatsApp">
+        ${I.icone("whatsapp")}<span class="rotulo-whats">Dúvidas?</span>
+      </a>`;
     U.$("#rodape").innerHTML = rodape();
 
     document.addEventListener("click", (e) => {

@@ -109,10 +109,10 @@
     U.travarScroll(on);
     if (on) {
       soltarFoco = U.prenderFoco(m);
-      setTimeout(() => U.$("[data-fechar-menu].btn-icone", m).focus(), 50);
+      setTimeout(() => U.$("[data-fechar-menu].btn-icone", m).focus({ preventScroll: true }), 50);
     } else if (soltarFoco) {
       soltarFoco();
-      U.$("[data-abrir-menu]").focus();
+      U.$("[data-abrir-menu]").focus({ preventScroll: true });
     }
   }
 

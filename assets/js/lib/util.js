@@ -54,8 +54,22 @@
     },
 
     /* Trava o scroll da página quando um painel está aberto */
+    /* Trava a página por trás de gavetas e janelas.
+       No iPhone "overflow: hidden" não basta: a página de fundo continuava rolando junto
+       e a gaveta parecia "em zoom". Por isso o corpo fica fixo na posição atual e volta ao soltar. */
     travarScroll(on) {
-      document.documentElement.classList.toggle("sem-scroll", on);
+      const html = document.documentElement;
+      const body = document.body;
+      const travado = html.classList.contains("sem-scroll");
+      if (on && !travado) {
+        U._yTravado = window.scrollY;
+        body.style.top = `-${U._yTravado}px`;
+        html.classList.add("sem-scroll");
+      } else if (!on && travado) {
+        html.classList.remove("sem-scroll");
+        body.style.top = "";
+        window.scrollTo({ top: U._yTravado || 0, behavior: "instant" });
+      }
     },
 
     /* Prende o foco do teclado dentro de um painel (modal, gaveta) */

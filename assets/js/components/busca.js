@@ -73,7 +73,7 @@
     soltarFoco = U.prenderFoco(raiz);
     const input = U.$("input", raiz);
     render(input.value);
-    setTimeout(() => input.focus(), 60);
+    setTimeout(() => input.focus({ preventScroll: true }), 60);
   }
 
   function fechar(devolverFoco = true) {

@@ -15,7 +15,7 @@
     <header class="cabecalho">
       <div class="conteiner">
         <a class="marca" href="#/" aria-label="${U.esc(cfg.loja.nome)}, página inicial">
-          ${I.marca()}
+          ${cfg.loja.logo ? `<img class="marca-logo" src="${U.esc(cfg.loja.logo)}" alt="" width="44" height="44">` : I.marca()}
           <span class="marca-texto">
             <span class="marca-nome">${U.esc(cfg.loja.nome)}</span>
             <span class="marca-sub">${U.esc(cfg.loja.slogan)}</span>

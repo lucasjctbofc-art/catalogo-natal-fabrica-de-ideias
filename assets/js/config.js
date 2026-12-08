@@ -8,6 +8,8 @@ window.CATALOGO.config = {
     nome: "Fábrica de Ideias",
     complemento: "Goiânia",
     slogan: "Presentes personalizados",
+    // Logo redondo do cabeçalho (imagem quadrada). Vazio = usa a estrela desenhada.
+    logo: "assets/img/logo.jpg", // deixe "" para voltar à estrela
     instagram: "", // ex.: "https://instagram.com/sua-loja" (deixe vazio para ocultar)
     // Informações do rodapé. Deixe vazio ("") para não aparecer no site.
     endereco: "",   // ex.: "Rua X, 123 - Setor Bueno, Goiânia" ou "Entregamos em toda Goiânia"

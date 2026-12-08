@@ -179,8 +179,9 @@ p { margin: 0; }
 .lateral.aberto .lateral-painel { transform: none; }
 .lateral-topo { display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--linha); min-height: 64px; }
 .lateral-topo h2 { font-size: 20px; margin-right: auto; }
-.lateral-corpo { flex: 1; min-height: 0; min-width: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; padding: 16px 20px 24px; }
-.lateral-corpo > * { max-width: 100%; }
+.lateral-corpo { flex: 1; min-height: 0; min-width: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; overscroll-behavior-x: none; touch-action: pan-y; -webkit-overflow-scrolling: touch; padding: 16px 20px 24px; }
+.lateral-corpo > *, .lateral-corpo form, .lateral-corpo .grupo, .lateral-corpo fieldset, .lateral-corpo .campo { max-width: 100%; min-width: 0; }
+.lateral-corpo pre { max-width: 100%; overflow-wrap: anywhere; }
 .lateral textarea.campo { resize: vertical; max-width: 100%; }
 /* Telas baixas (celular com teclado aberto): rodapé do pedido mais compacto, sobra mais área para rolar */
 @media (max-height: 720px) { .lateral-rodape { padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); } .lateral-rodape .nota { display: none; } .lateral-rodape .btn { margin-top: 8px; } }
@@ -595,6 +596,11 @@ p { margin: 0; }
 .campo::placeholder { color: #7b8a83; }
 .campo:focus { outline: none; border-color: var(--pinho-800); box-shadow: 0 0 0 3px rgba(47, 107, 85, 0.18); }
 textarea.campo { min-height: 92px; resize: vertical; line-height: 1.45; }
+fieldset { min-width: 0; }
+/* Safari iOS: o campo de data ignora width:100% e ganha largura mínima própria */
+input[type="date"].campo { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; text-align: left; line-height: 22px; }
+input[type="date"].campo::-webkit-date-and-time-value { text-align: left; margin: 0; }
+input[type="date"].campo::-webkit-calendar-picker-indicator { margin-left: auto; }
 .erro-campo { display: none; color: var(--berry-700); font-size: 13.5px; font-weight: 600; margin-top: 6px; }
 .com-erro .erro-campo { display: block; }
 .com-erro .opcao span, .com-erro .campo { border-color: var(--berry-600); }

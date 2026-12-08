@@ -24,6 +24,9 @@
     raiz.addEventListener("input", aoDigitar);
     raiz.addEventListener("change", aoDigitar);
     raiz.addEventListener("submit", (e) => { e.preventDefault(); enviar(); });
+    // O corpo só rola na vertical: se algo empurrar para o lado (iOS), volta na hora.
+    const corpo = U.$("[data-corpo]", raiz);
+    corpo.addEventListener("scroll", () => { if (corpo.scrollLeft !== 0) corpo.scrollLeft = 0; }, { passive: true });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && raiz.classList.contains("aberto") && !U.$("#modal-produto.aberto")) fechar();
     });
